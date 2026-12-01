@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <title>NexAccess | Gestão de Acesso</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">
+                <img src="logo.png" alt="Logo NexAccess">
+            </span>
+            <div>
+                <strong>NEXACCESS</strong>
+                <small>GESTÃO DE ACESSO</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+            <button class="nav-link" data-page="usuarios">♙ <span>Usuários</span></button>
+            <button class="nav-link" data-page="historico">▤ <span>Histórico</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span> Firebase <b id="connectionStatus">Conectando</b>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SISTEMA DE CONTROLE</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <span id="today"></span>
+                <button class="logout-btn" id="logoutBtn">Sair</button>
+            </div>
+        </header>
+
+        <section id="loginView" class="login-wrap hidden">
+            <form id="loginForm" class="login-card">
+                <div class="brand-mark large">
+                    <img src="logo.png" alt="Logo NexAccess">
+                </div>
+
+                <p class="eyebrow">NEXACCESS</p>
+                <h2>Acesse sua conta</h2>
+                <p class="muted">Entre com sua conta de administrador do Firebase.</p>
+
+                <label>
+                    E-mail
+                    <input id="loginEmail" type="email" required autocomplete="username">
+                </label>
+
+                <label>
+                    Senha
+                    <input id="loginPassword" type="password" required autocomplete="current-password">
+                </label>
+
+                <button class="primary full" type="submit">Entrar</button>
+                <p id="loginError" class="error"></p>
+            </form>
+        </section>
+
+        <section id="appView" class="hidden">
+            <section id="dashboardPage" class="page">
+                <div class="welcome">
+                    <div>
+                        <p class="eyebrow">VISÃO GERAL</p>
+                        <h2>Bem-vindo ao NexAccess</h2>
+                        <p class="muted">Acompanhe o controle de acesso em tempo real.</p>
+                    </div>
+                    <span class="live-pill"><i></i> Dados atualizados</span>
+                </div>
+
+                <div class="stats">
+                    <article class="stat-card">
+                        <span>Usuários cadastrados</span>
+                        <strong id="totalUsers">—</strong>
+                        <small>Registros em /usuarios</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Usuários ativos</span>
+                        <strong id="activeUsers">—</strong>
+                        <small>Com autorização ativa</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Pessoas dentro</span>
+                        <strong id="insideUsers">—</strong>
+                        <small>Estado atual de acesso</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Movimentações</span>
+                        <strong id="totalEvents">—</strong>
+                        <small>Registros em /acessos</small>
+                    </article>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Movimentações recentes</h3>
+                            <p class="muted">Últimos registros enviados pelo ESP32</p>
+                        </div>
+                        <button class="text-btn" data-go="historico">Ver histórico →</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Usuário</th>
+                                    <th>UID</th>
+                                    <th>Movimentação</th>
+                                    <th>Data e hora</th>
+                                    <th>Permanência</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentRows">
+                                <tr><td colspan="5" class="empty">Carregando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="usuariosPage" class="page hidden">
+                <div class="section-intro">
+                    <div>
+                        <h2>Gerenciar usuários</h2>
+                        <p class="muted">Cadastre cartões RFID e controle as autorizações.</p>
+                    </div>
+                    <button class="primary" id="newUserBtn">＋ Novo usuário</button>
+                </div>
+
+                <div class="toolbar">
+                    <input id="userSearch" placeholder="Buscar por nome ou UID...">
+                    <span id="userCount" class="muted"></span>
+                </div>
+
+                <div class="panel table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>UID do cartão</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userRows">
+                            <tr><td colspan="4" class="empty">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="historicoPage" class="page hidden">
+                <div class="section-intro">
+                    <div>
+                        <h2>Histórico de acessos</h2>
+                        <p class="muted">Consulte entradas, saídas e permanência.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar filters">
+                    <input id="historySearch" placeholder="Buscar por nome ou UID...">
+                    <select id="typeFilter">
+                        <option value="">Todas as movimentações</option>
+                        <option value="entrada">Entradas</option>
+                        <option value="saida">Saídas</option>
+                        <option value="negado">Acessos negados</option>
+                    </select>
+                    <input id="dateFilter" type="date">
+                </div>
+
+                <div class="panel table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Usuário</th>
+                                <th>UID</th>
+                                <th>Tipo</th>
+                                <th>Data e hora</th>
+                                <th>Permanência</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyRows">
+                            <tr><td colspan="6" class="empty">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div id="userModal" class="modal hidden">
+        <form id="userForm" class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <p class="eyebrow">CADASTRO RFID</p>
+                    <h2 id="modalTitle">Novo usuário</h2>
+                </div>
+                <button type="button" class="close-btn" id="closeModal">×</button>
+            </div>
+
+            <label>
+                Nome completo
+                <input id="userName" required maxlength="80" placeholder="Ex.: Rhuan Costa">
+            </label>
+
+            <label>
+                UID do cartão
+                <input id="userUid" required maxlength="32" placeholder="Ex.: 5ABB9432">
+            </label>
+
+            <label>
+                Status
+                <select id="userActive">
+                    <option value="true">Ativo</option>
+                    <option value="false">Inativo</option>
+                </select>
+            </label>
+
+            <p class="muted small">O UID será salvo em letras maiúsculas, igual ao formato utilizado pelo ESP32.</p>
+            <p id="userFormError" class="error"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary" id="cancelModal">Cancelar</button>
+                <button type="submit" class="primary">Salvar usuário</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
