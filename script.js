@@ -1,20 +1,17 @@
-// NexAccess - painel web Firebase Realtime Database
-// 1) Preencha firebaseConfig com os dados do seu app Web.
-// 2) Ative Authentication > Sign-in method > Email/Password.
-// 3) O usuário administrador deve existir no Firebase Authentication.
+
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC6XTiUbNIHbcPgZjgcXNdFPVvnZ2vcvTE",
-  authDomain: "rfidsystem-d54f9.firebaseapp.com",
-  databaseURL: "https://rfidsystem-d54f9-default-rtdb.firebaseio.com",
-  projectId: "rfidsystem-d54f9",
-  storageBucket: "rfidsystem-d54f9.firebasestorage.app",
-  messagingSenderId: "381580317056",
-  appId: "1:381580317056:web:603c0dbf04f58923f43165"
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
 };
 
 const app = initializeApp(firebaseConfig);
