@@ -14,18 +14,18 @@
 // ==========================================
 
 // WIFI - PREENCHA SUAS CREDENCIAIS
-const char* WIFI_SSID = "DANILLO";
-const char* WIFI_PASSWORD = "DN7662$$pn";
+const char* WIFI_SSID = "Nome dO WIFI";
+const char* WIFI_PASSWORD = "Sua senha de wifi";
 
 // FIREBASE
-const char* API_KEY = "AIzaSyC6XTiUbNIHbcPgZjgcXNdFPVvnZ2vcvTE";
+const char* API_KEY = "API KEY DO FIREBASE";
 
 const char* DATABASE_URL =
-  "https://rfidsystem-d54f9-default-rtdb.firebaseio.com";
+  "URL DO BANCO DE DADOS";
 
 // FIREBASE AUTHENTICATION
-const char* USER_EMAIL = "rc692837@gmail.com";
-const char* USER_PASSWORD = "222222";
+const char* USER_EMAIL = "SEU EMAIL";
+const char* USER_PASSWORD = "SUA SENHA";
 
 // IDENTIFICACAO DO ESP32
 const char* DEVICE_ID = "ESP32_01";
